@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aira AI Voice Companion</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="phone-frame">
+        <header class="topbar">
+          <button id="simulateIncomingBtn" class="ghost-btn">Simulate Incoming Call</button>
+        </header>
+
+        <main id="homeScreen" class="screen active">
+          <div class="status-badge">Ready</div>
+          <div class="avatar-ring">
+            <div class="avatar">💗</div>
+          </div>
+          <h1>Aira <span class="heart">❤️</span></h1>
+          <p class="subtitle">AI Companion</p>
+          <button id="startCallBtn" class="primary-btn">Call Aira</button>
+          <button id="startConversationBtn" class="secondary-btn">💬 Start Conversation</button>
+        </main>
+
+        <main id="incomingScreen" class="screen hidden">
+          <div class="incoming-card">
+            <div class="avatar-ring small">
+              <div class="avatar">💗</div>
+            </div>
+            <h2>Aira <span class="heart">❤️</span></h2>
+            <p class="subtitle">AI Companion</p>
+            <p class="incoming-label">Incoming call...</p>
+            <div class="incoming-actions">
+              <button id="declineCallBtn" class="decline-btn" aria-label="Decline call">🔴</button>
+              <button id="acceptCallBtn" class="accept-btn" aria-label="Accept call">🟢</button>
+            </div>
+            <div class="incoming-action-labels">
+              <span>Decline</span>
+              <span>Accept</span>
+            </div>
+          </div>
+        </main>
+
+        <main id="callScreen" class="screen hidden">
+          <div class="call-header">
+            <div class="avatar-ring small">
+              <div class="avatar">💗</div>
+            </div>
+            <h1>Aira <span class="heart">❤️</span></h1>
+            <p class="subtitle">AI Companion</p>
+          </div>
+
+          <div class="timer" id="callTimer">00:00</div>
+          <div class="connection-state status-connected" id="connectionState">Connected</div>
+          <div class="listening-text" id="listeningText">Listening to you...</div>
+
+          <div class="sound-indicators">
+            <div id="aiPulse" class="pulse-dot"></div>
+            <div id="userPulse" class="pulse-dot user-pulse"></div>
+          </div>
+
+          <div class="controls">
+            <button id="muteBtn" class="control-btn" type="button">Mute</button>
+            <button id="speakerBtn" class="control-btn" type="button">Speaker</button>
+            <button id="endCallBtn" class="end-btn" type="button">End</button>
+          </div>
+
+          <div class="transcript-panel">
+            <div class="panel-header">Conversation</div>
+            <div id="transcript" class="transcript"></div>
+          </div>
+        </main>
+
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
